@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import { FLAGSHIP_PROJECTS, type ProjectItem } from '../../data/projects';
+import { ArrowLeft, ArrowRight, ExternalLink, Info } from 'lucide-react';
+
+export function getStaticPaths() {
+  const detailProjects = FLAGSHIP_PROJECTS.filter((p) => !p.externalHref);
+  return detailProjects.map((project, idx) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: idx > 0 ? detailProjects[idx - 1] : null,
+      next: idx < detailProjects.length - 1 ? detailProjects[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prev: ProjectItem | null;
+  next: ProjectItem | null;
+}
+
+const { project, prev, next } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.shortTitle} — Madhav Dwivedi`}
+  description={project.summary}
+  currentPath={`/projects/${project.slug}`}
+>
+  <article class="mx-auto max-w-5xl px-6 pt-12 pb-16 space-y-10 enter-subtle">
+    <div>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+      >
+        <ArrowLeft size={14} strokeWidth={1.5} />
+        <span>All projects</span>
+      </a>
+    </div>
+
+    <header class="space-y-4">
+      <div class="font-mono text-xs text-[var(--text-muted)]">
+        {project.award ? (
+          <span class="text-[var(--accent)]">{project.award} · {project.date}</span>
+        ) : (
+          project.date
+        )}
+      </div>
+
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] leading-tight text-[var(--text)]">
+            {project.title}
+          </h1>
+          <p class="text-base text-[var(--text-secondary)]">
+            {project.subtitle}
+          </p>
+        </div>
+
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary btn-compact shrink-0"
+          >
+            <span>GitHub repo</span>
+            <ExternalLink size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+          </a>
+        )}
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        {project.stack.map((tech) => (
+          <span class="ds-chip">{tech}</span>
+        ))}
+      </div>
+    </header>
+
+    {project.disclaimer && (
+      <div class="flex items-start gap-3 rounded-r-lg border-l-2 border-[var(--accent-line)] bg-[var(--surface-subtle)] px-4 py-3 text-sm text-[var(--text-secondary)]">
+        <Info size={16} strokeWidth={1.5} className="text-[var(--accent)] shrink-0 mt-0.5" />
+        <p class="leading-relaxed">{project.disclaimer}</p>
+      </div>
+    )}
+
+    <div class="ds-card grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
+      {project.specs.map((spec) => (
+        <div class="space-y-1">
+          <div class="font-mono text-xs text-[var(--text-muted)]">{spec.label}</div>
+          <div class="text-sm font-medium text-[var(--text)]">{spec.value}</div>
+        </div>
+      ))}
+    </div>
+
+    {project.diagramType && <ProjectDiagram type={project.diagramType} />}
+
+    {project.screenshots && project.screenshots.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-medium text-[var(--text)]">
+          Application screenshots
+        </h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {project.screenshots.map((shot) => (
+            <figure class="ds-card overflow-hidden">
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                loading="lazy"
+                class="w-full h-auto block border-b border-[var(--border)] bg-[#14121E]"
+              />
+              <figcaption class="px-4 py-3 text-xs font-mono text-[var(--text-secondary)]">
+                {shot.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="grid gap-6 md:grid-cols-12">
+      <div class={project.architectureNotes ? 'md:col-span-7 space-y-4' : 'md:col-span-12 space-y-4'}>
+        <h2 class="font-display text-xl font-medium text-[var(--text)]">
+          Implementation highlights
+        </h2>
+        <div class="ds-card p-6">
+          <ul class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            {project.highlights.map((h) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-line)] shrink-0" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {project.architectureNotes && (
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="font-display text-xl font-medium text-[var(--text)]">
+            Design notes
+          </h2>
+          <div class="ds-card p-6 space-y-4">
+            {project.architectureNotes.map((note) => (
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {note}
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <nav
+      class="flex flex-col gap-3 border-t border-[var(--border)] pt-8 sm:flex-row sm:items-center sm:justify-between"
+      aria-label="Adjacent projects"
+    >
+      {prev ? (
+        <a
+          href={`/projects/${prev.slug}`}
+          class="ds-card-interactive px-4 py-3 flex items-center gap-3 group"
+        >
+          <ArrowLeft size={16} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)]" />
+          <div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">Previous</div>
+            <div class="text-sm font-medium text-[var(--text)]">{prev.shortTitle}</div>
+          </div>
+        </a>
+      ) : (
+        <div />
+      )}
+      {next && (
+        <a
+          href={`/projects/${next.slug}`}
+          class="ds-card-interactive px-4 py-3 flex items-center gap-3 justify-end text-right group"
+        >
+          <div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">Next</div>
+            <div class="text-sm font-medium text-[var(--text)]">{next.shortTitle}</div>
+          </div>
+          <ArrowRight size={16} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)]" />
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

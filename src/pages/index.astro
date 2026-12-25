@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArchitectureVisual from '../components/HeroArchitectureVisual.astro';
+import CopyEmailButton from '../components/CopyEmailButton.tsx';
+import { EXPERIENCE, PROFILE } from '../data/profile';
+import { ECE396_META } from '../data/ece396';
+import { FLAGSHIP_PROJECTS } from '../data/projects';
+import { ArrowRight, ArrowUpRight, Mail, Github, Linkedin } from 'lucide-react';
+
+const osProject = FLAGSHIP_PROJECTS.find((p) => p.slug === 'ece391-riscv-os')!;
+const breaidProject = FLAGSHIP_PROJECTS.find((p) => p.slug === 'breaid-board')!;
+const socProject = FLAGSHIP_PROJECTS.find((p) => p.slug === 'soc-display-controller')!;
+const audioProject = FLAGSHIP_PROJECTS.find((p) => p.slug === 'audio-spatial-awareness')!;
+const spitefyProject = FLAGSHIP_PROJECTS.find((p) => p.slug === 'spitefy')!;
+---
+
+<BaseLayout
+  title="Madhav Dwivedi — RTL, FPGA & Computer Architecture"
+  description="Computer Engineering junior at UIUC building SystemVerilog RTL, Spartan-7 FPGA compute architectures, RISC-V OS subsystems, and embedded firmware."
+  currentPath="/"
+>
+  <!-- Asymmetric Split Hero -->
+  <section class="mx-auto max-w-6xl px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center enter-subtle">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--positive)] shrink-0" aria-hidden="true"></span>
+          <span>Open to 2027 hardware, FPGA & embedded co-ops and internships</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-[52px] font-medium leading-[1.06] tracking-[-0.03em] text-[var(--text)]">
+          Hardware & FPGA architecture, verified on real silicon
+        </h1>
+
+        <p class="max-w-lg text-lg leading-[1.55] text-[var(--text-secondary)]">
+          {PROFILE.subheadline}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="/research" class="btn-primary">
+            <span>Explore ECE 396 research</span>
+            <ArrowRight size={16} strokeWidth={1.5} />
+          </a>
+          <a href="/resume" class="btn-secondary">
+            <span>Interactive resume</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <HeroArchitectureVisual />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Research Spotlight -->
+  <section class="mx-auto max-w-6xl px-6 py-16 border-t border-[var(--border)]">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+      <div class="space-y-2 max-w-2xl">
+        <div class="font-mono text-xs text-[var(--text-muted)]">Featured research · Fall 2026</div>
+        <h2 class="font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text)]">
+          {ECE396_META.title}
+        </h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          {ECE396_META.subtitle}, advised by {ECE396_META.advisor} at UIUC across six routed Vivado designs
+        </p>
+      </div>
+      <a
+        href="/research"
+        class="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-plum)] hover:opacity-80 shrink-0"
+      >
+        <span>Open PPA explorer</span>
+        <ArrowRight size={16} strokeWidth={1.5} />
+      </a>
+    </div>
+
+    <div class="ds-card grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] overflow-hidden">
+      <div class="p-6 space-y-1">
+        <div class="font-mono text-[28px] leading-none font-medium text-[var(--accent)] tabular-nums">
+          863.1
+        </div>
+        <div class="text-sm font-medium text-[var(--text)] pt-1">MFLOP/s GEMM 256³</div>
+        <div class="text-xs text-[var(--text-muted)]">het_2hpu_vpu on Spartan-7</div>
+      </div>
+      <div class="p-6 space-y-1">
+        <div class="font-mono text-[28px] leading-none font-medium text-[var(--text)] tabular-nums">
+          38.3×
+        </div>
+        <div class="text-sm font-medium text-[var(--text)] pt-1">Faster vs single core</div>
+        <div class="text-xs text-[var(--text-muted)]">vs optimized MicroBlaze-V</div>
+      </div>
+      <div class="p-6 space-y-1">
+        <div class="font-mono text-[28px] leading-none font-medium text-[var(--text)] tabular-nums">
+          695.5
+        </div>
+        <div class="text-sm font-medium text-[var(--text)] pt-1">MFLOP/s per watt</div>
+        <div class="text-xs text-[var(--text-muted)]">1.89× higher than hls_opt</div>
+      </div>
+      <div class="p-6 space-y-1">
+        <div class="font-mono text-[28px] leading-none font-medium text-[var(--text)] tabular-nums">
+          0
+        </div>
+        <div class="text-sm font-medium text-[var(--text)] pt-1">Timing violations</div>
+        <div class="text-xs text-[var(--text-muted)]">Across 6 routed builds</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Projects (Varied Editorial Rhythm) -->
+  <section class="mx-auto max-w-6xl px-6 py-16 border-t border-[var(--border)]">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-[var(--text-muted)]">Selected builds</div>
+        <h2 class="font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text)]">
+          Hardware, systems & personal projects
+        </h2>
+      </div>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-plum)] hover:opacity-80 shrink-0"
+      >
+        <span>View all 10 projects</span>
+        <ArrowRight size={16} strokeWidth={1.5} />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-12">
+      <!-- Row 1: Asymmetric 7 / 5 split -->
+      <a
+        href={`/projects/${osProject.slug}`}
+        class="ds-card-interactive md:col-span-7 p-6 flex flex-col justify-between gap-6 group"
+      >
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-mono text-xs text-[var(--text-muted)]">{osProject.date}</span>
+              <h3 class="font-display text-xl font-medium text-[var(--text)] group-hover:text-[var(--brand-plum)] transition-colors">
+                {osProject.shortTitle}
+              </h3>
+            </div>
+            <ArrowUpRight size={18} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)] shrink-0 mt-1 transition-colors" />
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
+            {osProject.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <div class="flex flex-wrap gap-2">
+            {osProject.stack.slice(0, 4).map((tech) => (
+              <span class="ds-chip">{tech}</span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-[var(--accent)] tabular-nums">4 subsystems</span>
+        </div>
+      </a>
+
+      <a
+        href={`/projects/${breaidProject.slug}`}
+        class="ds-card-interactive md:col-span-5 p-6 flex flex-col justify-between gap-6 group"
+      >
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-mono text-xs text-[var(--accent)]">3rd Place IEEE · {breaidProject.date}</span>
+              <h3 class="font-display text-xl font-medium text-[var(--text)] group-hover:text-[var(--brand-plum)] transition-colors">
+                {breaidProject.shortTitle}
+              </h3>
+            </div>
+            <ArrowUpRight size={18} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)] shrink-0 mt-1 transition-colors" />
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {breaidProject.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <div class="flex flex-wrap gap-2">
+            {breaidProject.stack.slice(0, 3).map((tech) => (
+              <span class="ds-chip">{tech}</span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-[var(--accent)] tabular-nums">52.5% smaller</span>
+        </div>
+      </a>
+
+      <!-- Row 2: Balanced 6 / 6 FPGA pair -->
+      <a
+        href={`/projects/${socProject.slug}`}
+        class="ds-card-interactive md:col-span-6 p-6 flex flex-col justify-between gap-6 group"
+      >
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-mono text-xs text-[var(--text-muted)]">{socProject.date}</span>
+              <h3 class="font-display text-xl font-medium text-[var(--text)] group-hover:text-[var(--brand-plum)] transition-colors">
+                {socProject.shortTitle}
+              </h3>
+            </div>
+            <ArrowUpRight size={18} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)] shrink-0 mt-1 transition-colors" />
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {socProject.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <div class="flex flex-wrap gap-2">
+            {socProject.stack.slice(0, 4).map((tech) => (
+              <span class="ds-chip">{tech}</span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-[var(--accent)] tabular-nums">60 Hz</span>
+        </div>
+      </a>
+
+      <a
+        href={`/projects/${audioProject.slug}`}
+        class="ds-card-interactive md:col-span-6 p-6 flex flex-col justify-between gap-6 group"
+      >
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-mono text-xs text-[var(--text-muted)]">{audioProject.date}</span>
+              <h3 class="font-display text-xl font-medium text-[var(--text)] group-hover:text-[var(--brand-plum)] transition-colors">
+                {audioProject.shortTitle}
+              </h3>
+            </div>
+            <ArrowUpRight size={18} strokeWidth={1.5} className="text-[var(--text-muted)] group-hover:text-[var(--brand-plum)] shrink-0 mt-1 transition-colors" />
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {audioProject.summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <div class="flex flex-wrap gap-2">
+            {audioProject.stack.slice(0, 4).map((tech) => (
+              <span class="ds-chip">{tech}</span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-[var(--accent)] tabular-nums">4-ch TDOA</span>
+        </div>
+      </a>
+
+      <!-- Row 3: Visual product feature for spitefy -->
+      <a
+        href={`/projects/${spitefyProject.slug}`}
+        class="ds-card-interactive md:col-span-12 p-6 grid gap-6 lg:grid-cols-12 lg:items-center group"
+      >
+        <div class="lg:col-span-6 space-y-4">
+          <div class="space-y-1">
+            <span class="font-mono text-xs text-[var(--text-muted)]">Personal desktop build</span>
+            <h3 class="font-display text-2xl font-medium text-[var(--text)] group-hover:text-[var(--brand-plum)] transition-colors">
+              {spitefyProject.shortTitle}
+            </h3>
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-lg">
+            {spitefyProject.summary}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {spitefyProject.stack.slice(0, 4).map((tech) => (
+              <span class="ds-chip">{tech}</span>
+            ))}
+          </div>
+          <div class="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-plum)] pt-1">
+            <span>View screenshots & details</span>
+            <ArrowRight size={15} strokeWidth={1.5} />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-lg border border-[var(--border)] bg-[#14121E]">
+            <img
+              src="/images/spitefy/home-dark.png"
+              alt="spitefy desktop Spotify client interface preview"
+              loading="lazy"
+              class="w-full h-auto block"
+            />
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Experience Snapshot -->
+  <section class="mx-auto max-w-6xl px-6 py-16 border-t border-[var(--border)]">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+      <div class="space-y-2">
+        <div class="font-mono text-xs text-[var(--text-muted)]">Experience</div>
+        <h2 class="font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text)]">
+          Industry & lab mentorship
+        </h2>
+      </div>
+      <a
+        href="/resume"
+        class="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-plum)] hover:opacity-80 shrink-0"
+      >
+        <span>Full interactive resume</span>
+        <ArrowRight size={16} strokeWidth={1.5} />
+      </a>
+    </div>
+
+    <div class="ds-card divide-y divide-[var(--border)] overflow-hidden">
+      {EXPERIENCE.map((exp) => (
+        <div class="p-6 grid gap-4 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-3 space-y-1">
+            <div class="font-mono text-xs text-[var(--text)] tabular-nums">{exp.period}</div>
+            <div class="text-xs text-[var(--text-muted)]">{exp.location}</div>
+          </div>
+          <div class="md:col-span-9 space-y-2">
+            <div>
+              <h3 class="font-display text-lg font-medium text-[var(--text)]">{exp.role}</h3>
+              <div class="text-sm text-[var(--text-secondary)]">{exp.organization}</div>
+            </div>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{exp.summary}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              {exp.tags.map((tag) => (
+                <span class="ds-chip">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section class="mx-auto max-w-6xl px-6 py-16 border-t border-[var(--border)]">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="font-mono text-xs text-[var(--text-muted)]">About</div>
+        <h2 class="font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text)]">
+          From hardware benches to audio builds
+        </h2>
+        <div class="space-y-4 text-[15px] text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+          {PROFILE.aboutParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="ds-card p-6 space-y-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-[var(--text-muted)]">Get in touch</div>
+            <h3 class="font-display text-xl font-medium text-[var(--text)]">
+              2027 co-ops, internships & research
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Reach out directly for hardware, FPGA, architecture, or embedded roles, or to request my full resume PDF.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href={PROFILE.resumeMailto} class="btn-primary">
+              <Mail size={16} strokeWidth={1.5} />
+              <span>Email for full resume</span>
+            </a>
+            <CopyEmailButton client:load email={PROFILE.email} />
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-4 flex flex-wrap gap-6 text-sm text-[var(--text-secondary)]">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 hover:text-[var(--text)] transition-colors"
+            >
+              <Github size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 hover:text-[var(--text)] transition-colors"
+            >
+              <Linkedin size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

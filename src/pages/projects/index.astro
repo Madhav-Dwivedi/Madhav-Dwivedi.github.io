@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectsCatalog from '../../components/ProjectsCatalog.tsx';
+---
+
+<BaseLayout
+  title="Projects — Madhav Dwivedi"
+  description="Filterable archive of FPGA, RTL, embedded systems, computer architecture, analog, and software projects by Madhav Dwivedi."
+  currentPath="/projects"
+>
+  <section class="mx-auto max-w-6xl px-6 pt-12 pb-8 space-y-2 enter-subtle">
+    <div class="font-mono text-xs text-[var(--text-muted)]">Archive</div>
+    <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text)]">
+      Engineering & personal projects
+    </h1>
+    <p class="text-base text-[var(--text-secondary)] max-w-2xl">
+      Flagship hardware, FPGA, and OS kernel work with architecture diagrams and specs, alongside supporting software and analog builds.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-12">
+    <ProjectsCatalog client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,192 @@
+---
+interface Props {
+  type: 'ece391' | 'soc-display' | 'breaid' | 'audio-tdoa' | 'slc3';
+}
+
+const { type } = Astro.props;
+---
+
+<div class="ds-panel overflow-hidden">
+  <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3 bg-[var(--surface)]">
+    <span class="font-mono text-xs text-[var(--text-muted)]">System block diagram</span>
+    <span class="font-mono text-xs text-[var(--accent)]">
+      {type === 'ece391' && 'RISC-V kernel layers'}
+      {type === 'soc-display' && 'MicroBlaze + AXI4-Lite SoC'}
+      {type === 'breaid' && '190-bit HIL verification loop'}
+      {type === 'audio-tdoa' && '4-ch fixed-point TDOA'}
+      {type === 'slc3' && '16-bit multi-cycle datapath'}
+    </span>
+  </div>
+
+  <div class="p-4 sm:p-6 bg-[#FAF8F4]">
+    {type === 'ece391' && (
+      <svg viewBox="0 0 640 260" class="w-full h-auto" role="img" aria-label="ECE 391 RISC-V OS kernel architecture">
+        <rect x="40" y="16" width="560" height="44" rx="7" fill="#EAE3F5" stroke="#5B43B8" stroke-width="1.2" />
+        <text x="320" y="36" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="500">User-space programs (ELF binaries)</text>
+        <text x="320" y="51" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="9.5">fork · exec · wait · open · read · write · pipe</text>
+
+        <line x1="320" y1="60" x2="320" y2="88" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="235" y="64" width="170" height="18" rx="4" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1" />
+        <text x="320" y="76" text-anchor="middle" fill="#8C5F00" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500">Trap / syscall dispatcher</text>
+
+        <rect x="40" y="88" width="176" height="68" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="128" y="110" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Process & Threads</text>
+        <text x="128" y="128" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">ELF loader · PCB</text>
+        <text x="128" y="142" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Scheduler · locks / CV</text>
+
+        <rect x="232" y="88" width="176" height="68" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="320" y="110" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">VFS, Pipes & KTFS</text>
+        <text x="320" y="128" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">FD table · IPC pipes</text>
+        <text x="320" y="142" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">KTFS · block cache</text>
+
+        <rect x="424" y="88" width="176" height="68" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="512" y="110" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Interrupts & Drivers</text>
+        <text x="512" y="128" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">PLIC · UART serial</text>
+        <text x="512" y="142" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">VirtIO blk / audio / GPU</text>
+
+        <line x1="216" y1="122" x2="232" y2="122" stroke="#6C6384" stroke-width="1.1" />
+        <line x1="408" y1="122" x2="424" y2="122" stroke="#6C6384" stroke-width="1.1" />
+        <line x1="320" y1="156" x2="320" y2="188" stroke="#5B43B8" stroke-width="1.2" />
+        <line x1="512" y1="156" x2="512" y2="188" stroke="#5B43B8" stroke-width="1.2" />
+        <line x1="128" y1="156" x2="128" y2="188" stroke="#5B43B8" stroke-width="1.2" />
+
+        <rect x="40" y="188" width="560" height="48" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.2)" stroke-width="1.2" />
+        <text x="320" y="210" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="500">QEMU RISC-V Hardware Platform</text>
+        <text x="320" y="226" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9.5">CLINT timer · PLIC · NS16550A UART · VirtIO MMIO devices</text>
+      </svg>
+    )}
+
+    {type === 'soc-display' && (
+      <svg viewBox="0 0 640 240" class="w-full h-auto" role="img" aria-label="MicroBlaze SoC and VGA/HDMI display controller block diagram">
+        <rect x="30" y="34" width="160" height="72" rx="7" fill="#EAE3F5" stroke="#5B43B8" stroke-width="1.2" />
+        <text x="110" y="64" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="500">MicroBlaze CPU</text>
+        <text x="110" y="82" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="9">Vitis C firmware</text>
+        <text x="110" y="96" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">SPI / UART drivers</text>
+
+        <line x1="190" y1="70" x2="232" y2="70" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="232" y="22" width="18" height="196" rx="4" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.2" />
+        <text x="241" y="120" text-anchor="middle" fill="#8C5F00" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" transform="rotate(-90 241 120)">AXI4-Lite Interconnect</text>
+
+        <line x1="250" y1="60" x2="292" y2="60" stroke="#C98E0E" stroke-width="1.3" />
+        <rect x="292" y="30" width="164" height="60" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="374" y="56" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Custom Sprite Regs</text>
+        <text x="374" y="74" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Memory-mapped I/O</text>
+
+        <line x1="250" y1="156" x2="292" y2="156" stroke="#6C6384" stroke-width="1.2" />
+        <rect x="292" y="126" width="164" height="60" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.18)" stroke-width="1.1" />
+        <text x="374" y="152" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Dual-Port BRAM</text>
+        <text x="374" y="170" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Decoupled frame buffer</text>
+
+        <line x1="456" y1="60" x2="486" y2="96" stroke="#C98E0E" stroke-width="1.3" />
+        <line x1="456" y1="156" x2="486" y2="120" stroke="#5B43B8" stroke-width="1.2" />
+
+        <rect x="486" y="70" width="124" height="76" rx="7" fill="#FFFFFF" stroke="#C98E0E" stroke-width="1.3" />
+        <text x="548" y="98" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">VGA / HDMI</text>
+        <text x="548" y="114" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9.5">60 Hz sync gen</text>
+        <text x="548" y="130" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8.5">HSYNC · VSYNC · RGB</text>
+
+        <rect x="30" y="140" width="160" height="54" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.18)" stroke-width="1" />
+        <text x="110" y="164" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="500">SPI / UART Peripherals</text>
+        <text x="110" y="180" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Host & board I/O</text>
+        <line x1="190" y1="167" x2="232" y2="167" stroke="#6C6384" stroke-width="1.2" />
+      </svg>
+    )}
+
+    {type === 'breaid' && (
+      <svg viewBox="0 0 640 210" class="w-full h-auto" role="img" aria-label="BreAId-Board verification pipeline">
+        <rect x="20" y="54" width="128" height="90" rx="7" fill="#EAE3F5" stroke="#5B43B8" stroke-width="1.2" />
+        <text x="84" y="88" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Fritzing XML</text>
+        <text x="84" y="106" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="9">Python parser</text>
+        <text x="84" y="122" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">20×20 adj matrix</text>
+
+        <line x1="148" y1="99" x2="180" y2="99" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="180" y="54" width="128" height="90" rx="7" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.2" />
+        <text x="244" y="88" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">190-bit Frame</text>
+        <text x="244" y="106" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9">Upper triangle</text>
+        <text x="244" y="122" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">-52.5% overhead</text>
+
+        <line x1="308" y1="99" x2="348" y2="99" stroke="#C98E0E" stroke-width="1.4" />
+        <text x="328" y="88" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8.5">115200</text>
+        <text x="328" y="114" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8.5">8-N-1</text>
+
+        <rect x="348" y="54" width="132" height="90" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="414" y="86" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">STM32 Verifier</text>
+        <text x="414" y="104" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">IRQ UART + Ready</text>
+        <text x="414" y="120" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">20-pin GPIO sweep</text>
+
+        <line x1="480" y1="99" x2="510" y2="99" stroke="#15803D" stroke-width="1.4" />
+        <rect x="510" y="54" width="110" height="90" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.2)" stroke-width="1.2" />
+        <text x="565" y="88" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">8×8 RGB</text>
+        <text x="565" y="106" text-anchor="middle" fill="#15803D" font-family="JetBrains Mono, monospace" font-size="9">Green: match</text>
+        <text x="565" y="122" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Red: error pin</text>
+
+        <path d="M414 144 V172 H84 V144" fill="none" stroke="#6C6384" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="249" y="187" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Bidirectional Ready handshake prevents serial buffer overrun</text>
+      </svg>
+    )}
+
+    {type === 'audio-tdoa' && (
+      <svg viewBox="0 0 640 210" class="w-full h-auto" role="img" aria-label="Audio Spatial Awareness 4-mic TDOA FPGA pipeline">
+        <rect x="20" y="34" width="122" height="142" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.18)" stroke-width="1.1" />
+        <text x="81" y="58" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="500">4× Electret Mics</text>
+        <rect x="38" y="72" width="86" height="18" rx="3" fill="#EAE3F5" />
+        <text x="81" y="84" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">CH 0 · AFE</text>
+        <rect x="38" y="96" width="86" height="18" rx="3" fill="#EAE3F5" />
+        <text x="81" y="108" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">CH 1 · AFE</text>
+        <rect x="38" y="120" width="86" height="18" rx="3" fill="#EAE3F5" />
+        <text x="81" y="132" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">CH 2 · AFE</text>
+        <rect x="38" y="144" width="86" height="18" rx="3" fill="#EAE3F5" />
+        <text x="81" y="156" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">CH 3 · AFE</text>
+
+        <line x1="142" y1="105" x2="178" y2="105" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="178" y="54" width="124" height="102" rx="7" fill="#EAE3F5" stroke="#5B43B8" stroke-width="1.2" />
+        <text x="240" y="92" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">CDC Sync</text>
+        <text x="240" y="110" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="9">Double-flop</text>
+        <text x="240" y="126" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">ILA probed</text>
+
+        <line x1="302" y1="105" x2="338" y2="105" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="338" y="54" width="142" height="102" rx="7" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.3" />
+        <text x="409" y="92" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Fixed-Point TDOA</text>
+        <text x="409" y="110" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9">Parallel RTL pipe</text>
+        <text x="409" y="126" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Angle estimation</text>
+
+        <line x1="480" y1="105" x2="512" y2="105" stroke="#C98E0E" stroke-width="1.4" />
+        <rect x="512" y="54" width="108" height="102" rx="7" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.2)" stroke-width="1.2" />
+        <text x="566" y="96" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">8×8 RGB</text>
+        <text x="566" y="114" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Directional cue</text>
+      </svg>
+    )}
+
+    {type === 'slc3' && (
+      <svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="16-bit SLC-3 multi-cycle microprocessor datapath">
+        <rect x="30" y="28" width="150" height="68" rx="7" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.2" />
+        <text x="105" y="58" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Control FSM</text>
+        <text x="105" y="76" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9">Fetch · Decode · Exec</text>
+
+        <rect x="220" y="28" width="190" height="68" rx="7" fill="#EAE3F5" stroke="#5B43B8" stroke-width="1.2" />
+        <text x="315" y="58" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">Reg File (R0–R7) & ALU</text>
+        <text x="315" y="76" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="9">16-bit datapath · NZP</text>
+
+        <rect x="450" y="28" width="160" height="68" rx="7" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1.1" />
+        <text x="530" y="58" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="500">PC / MAR / MDR / IR</text>
+        <text x="530" y="76" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9">Instruction & addr regs</text>
+
+        <line x1="180" y1="62" x2="220" y2="62" stroke="#C98E0E" stroke-width="1.3" />
+        <line x1="315" y1="96" x2="315" y2="128" stroke="#C98E0E" stroke-width="1.5" />
+        <line x1="530" y1="96" x2="530" y2="128" stroke="#C98E0E" stroke-width="1.5" />
+
+        <rect x="60" y="122" width="520" height="22" rx="4" fill="#FFFFFF" stroke="#C98E0E" stroke-width="1.1" />
+        <text x="320" y="136.5" text-anchor="middle" fill="#8C5F00" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500">Shared 16-bit Processor Bus (Muxed)</text>
+
+        <line x1="200" y1="144" x2="200" y2="164" stroke="#6C6384" stroke-width="1.2" />
+        <line x1="440" y1="144" x2="440" y2="164" stroke="#6C6384" stroke-width="1.2" />
+
+        <rect x="100" y="164" width="200" height="40" rx="6" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.18)" stroke-width="1" />
+        <text x="200" y="188" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="10">Memory (SRAM / BRAM)</text>
+
+        <rect x="340" y="164" width="200" height="40" rx="6" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.18)" stroke-width="1" />
+        <text x="440" y="188" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="10">MMIO: GPIO & Hex Displays</text>
+      </svg>
+    )}
+  </div>
+</div>

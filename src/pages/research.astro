@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResearchExplorer from '../components/ResearchExplorer.tsx';
+import {
+  ECE396_META,
+  KEY_FINDINGS,
+  SELECTION_GUIDELINES,
+} from '../data/ece396';
+import { ExternalLink, CheckCircle2 } from 'lucide-react';
+---
+
+<BaseLayout
+  title="ECE 396 FPGA Research — Madhav Dwivedi"
+  description="Comparative PPA study of six RISC-V and Vitis HLS compute architectures on an AMD/Xilinx Spartan-7 FPGA for linear algebra workloads."
+  currentPath="/research"
+>
+  <section class="mx-auto max-w-6xl px-6 pt-12 pb-10 space-y-6 enter-subtle">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div class="space-y-2 max-w-3xl">
+        <div class="font-mono text-xs text-[var(--text-muted)]">{ECE396_META.course}</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] leading-tight text-[var(--text)]">
+          {ECE396_META.title}
+        </h1>
+        <p class="text-base text-[var(--text-secondary)] leading-relaxed">
+          {ECE396_META.subtitle}. Empirical evaluation of performance, area, clock frequency, and power on an AMD/Xilinx Spartan-7 FPGA using MicroBlaze-V RISC-V cores and Vitis HLS accelerators.
+        </p>
+      </div>
+
+      <a
+        href={ECE396_META.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary btn-compact shrink-0"
+      >
+        <span>View GitHub repo</span>
+        <ExternalLink size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+      </a>
+    </div>
+
+    <!-- Metadata Datasheet Strip -->
+    <div class="ds-card grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+      <div>
+        <div class="font-mono text-[var(--text-muted)]">Students</div>
+        <div class="text-[var(--text)] mt-1 text-sm">{ECE396_META.authors}</div>
+      </div>
+      <div>
+        <div class="font-mono text-[var(--text-muted)]">Advisor</div>
+        <div class="text-[var(--text)] mt-1 text-sm">{ECE396_META.advisor}</div>
+      </div>
+      <div>
+        <div class="font-mono text-[var(--text-muted)]">Target device</div>
+        <div class="font-mono text-[var(--text)] mt-1 text-sm">xc7s50csga324-1</div>
+      </div>
+      <div>
+        <div class="font-mono text-[var(--text-muted)]">Toolchain</div>
+        <div class="text-[var(--text)] mt-1 text-sm">Vivado & Vitis 2025.2</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)]">
+      <CheckCircle2 size={16} strokeWidth={1.5} className="text-[var(--positive)] shrink-0" />
+      <span>{ECE396_META.verification}</span>
+    </div>
+  </section>
+
+  <!-- Interactive Explorer -->
+  <section class="mx-auto max-w-6xl px-6 pb-12">
+    <ResearchExplorer client:load />
+  </section>
+
+  <!-- Key Findings & Selection Guidelines -->
+  <section class="mx-auto max-w-6xl px-6 py-16 border-t border-[var(--border)] space-y-10">
+    <div class="space-y-2">
+      <div class="font-mono text-xs text-[var(--text-muted)]">Analysis</div>
+      <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--text)]">
+        Key architectural findings
+      </h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {KEY_FINDINGS.map((finding, i) => (
+        <div class="ds-card p-6 space-y-2">
+          <div class="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+            0{i + 1}
+          </div>
+          <h3 class="font-display text-lg font-medium text-[var(--text)]">
+            {finding.title}
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {finding.body}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="ds-card overflow-hidden">
+      <div class="border-b border-[var(--border)] px-6 py-4">
+        <h3 class="font-display text-lg font-medium text-[var(--text)]">
+          Architecture selection guide
+        </h3>
+      </div>
+      <div class="divide-y divide-[var(--border)]">
+        {SELECTION_GUIDELINES.map((g) => (
+          <div class="px-6 py-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs font-medium text-[var(--accent)] sm:w-40 shrink-0">
+              {g.arch}
+            </span>
+            <span class="text-sm text-[var(--text-secondary)]">{g.when}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

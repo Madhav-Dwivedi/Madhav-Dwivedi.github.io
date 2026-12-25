@@ -1,0 +1,268 @@
+---
+// White-sheet silicon block diagram of het_2hpu_vpu (ECE 396 Spartan-7 FPGA)
+---
+
+<div class="ds-panel overflow-hidden">
+  <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3 bg-[var(--surface)]">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="h-2 w-2 rounded-full bg-[var(--accent-line)] shrink-0"></span>
+      <span class="font-mono text-xs text-[var(--text-secondary)] truncate">
+        het_2hpu_vpu · xc7s50csga324-1
+      </span>
+    </div>
+    <span class="font-mono text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
+      100 MHz
+    </span>
+  </div>
+
+  <div class="p-4 sm:p-5 bg-[#FAF8F4]">
+    <svg
+      viewBox="0 0 540 344"
+      class="w-full h-auto"
+      role="img"
+      aria-label="Block diagram of het_2hpu_vpu heterogeneous Spartan-7 FPGA architecture showing Orchestrator RV32IMC, AXI Mailbox, two integer HPUs with 32 KB true-dual-port scratchpads and 4-lane FP32 HLS VPUs, connected via AXI CDMA to 128 MB DDR3L"
+    >
+      <!-- Outer FPGA die boundary -->
+      <rect
+        x="10"
+        y="8"
+        width="520"
+        height="260"
+        rx="10"
+        fill="#FFFFFF"
+        stroke="rgba(27, 19, 48, 0.16)"
+        stroke-width="1"
+        stroke-dasharray="4 4"
+      />
+      <text
+        x="24"
+        y="28"
+        fill="#6C6384"
+        font-family="JetBrains Mono, monospace"
+        font-size="10"
+      >
+        Spartan-7 FPGA fabric (xc7s50)
+      </text>
+      <text
+        x="516"
+        y="28"
+        text-anchor="end"
+        fill="#A67200"
+        font-family="JetBrains Mono, monospace"
+        font-size="10"
+        font-weight="500"
+      >
+        WNS +0.123 ns
+      </text>
+
+      <!-- Orchestrator -->
+      <rect
+        x="158"
+        y="44"
+        width="224"
+        height="48"
+        rx="7"
+        fill="#EAE3F5"
+        stroke="#5B43B8"
+        stroke-width="1.2"
+      />
+      <text
+        x="270"
+        y="65"
+        text-anchor="middle"
+        fill="#1B1330"
+        font-family="Space Grotesk, sans-serif"
+        font-size="12.5"
+        font-weight="500"
+      >
+        Orchestrator (MicroBlaze-V)
+      </text>
+      <text
+        x="270"
+        y="81"
+        text-anchor="middle"
+        fill="#4E4566"
+        font-family="JetBrains Mono, monospace"
+        font-size="9.5"
+      >
+        RV32IMC · UART · job dispatch
+      </text>
+
+      <!-- Mailbox IPC -->
+      <line x1="270" y1="92" x2="270" y2="108" stroke="#C98E0E" stroke-width="1.4" />
+      <rect
+        x="196"
+        y="108"
+        width="148"
+        height="20"
+        rx="4"
+        fill="#FFFFFF"
+        stroke="#C98E0E"
+        stroke-width="1.1"
+      />
+      <text
+        x="270"
+        y="121.5"
+        text-anchor="middle"
+        fill="#A67200"
+        font-family="JetBrains Mono, monospace"
+        font-size="9"
+        font-weight="500"
+      >
+        AXI Mailbox IPC
+      </text>
+
+      <path d="M196 118 H140 V138" fill="none" stroke="#C98E0E" stroke-width="1.3" />
+      <path d="M344 118 H400 V138" fill="none" stroke="#C98E0E" stroke-width="1.3" />
+
+      <!-- Worker Tile 0 -->
+      <rect
+        x="26"
+        y="138"
+        width="228"
+        height="116"
+        rx="8"
+        fill="#F7F4EE"
+        stroke="rgba(27, 19, 48, 0.14)"
+        stroke-width="1"
+      />
+      <text x="38" y="155" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9.5">
+        Worker tile 0
+      </text>
+      <rect x="38" y="162" width="96" height="40" rx="5" fill="#EAE3F5" stroke="rgba(45, 27, 105, 0.35)" stroke-width="1" />
+      <text x="86" y="179" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="500">
+        HPU 0
+      </text>
+      <text x="86" y="193" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">
+        RV32IMC · 0 FPU
+      </text>
+
+      <rect x="146" y="162" width="96" height="40" rx="5" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.3" />
+      <text x="194" y="179" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="500">
+        hpu_vpu 0
+      </text>
+      <text x="194" y="193" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8.5">
+        4-lane FP32 HLS
+      </text>
+
+      <line x1="134" y1="182" x2="146" y2="182" stroke="#6C6384" stroke-width="1.1" />
+      <line x1="194" y1="202" x2="194" y2="212" stroke="#C98E0E" stroke-width="1.3" />
+      <line x1="86" y1="202" x2="86" y2="212" stroke="#6C6384" stroke-width="1.1" />
+
+      <rect x="38" y="212" width="204" height="32" rx="5" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1" />
+      <text x="140" y="226" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9.5">
+        32 KB True-Dual-Port BRAM
+      </text>
+      <text x="140" y="238" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8">
+        Port A ↔ VPU · Port B ↔ AXI CDMA
+      </text>
+
+      <!-- Worker Tile 1 -->
+      <rect
+        x="286"
+        y="138"
+        width="228"
+        height="116"
+        rx="8"
+        fill="#F7F4EE"
+        stroke="rgba(27, 19, 48, 0.14)"
+        stroke-width="1"
+      />
+      <text x="298" y="155" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="9.5">
+        Worker tile 1
+      </text>
+      <rect x="298" y="162" width="96" height="40" rx="5" fill="#EAE3F5" stroke="rgba(45, 27, 105, 0.35)" stroke-width="1" />
+      <text x="346" y="179" text-anchor="middle" fill="#1B1330" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="500">
+        HPU 1
+      </text>
+      <text x="346" y="193" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">
+        RV32IMC · 0 FPU
+      </text>
+
+      <rect x="406" y="162" width="96" height="40" rx="5" fill="#FDF7E7" stroke="#C98E0E" stroke-width="1.3" />
+      <text x="454" y="179" text-anchor="middle" fill="#8C5F00" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="500">
+        hpu_vpu 1
+      </text>
+      <text x="454" y="193" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8.5">
+        4-lane FP32 HLS
+      </text>
+
+      <line x1="394" y1="182" x2="406" y2="182" stroke="#6C6384" stroke-width="1.1" />
+      <line x1="454" y1="202" x2="454" y2="212" stroke="#C98E0E" stroke-width="1.3" />
+      <line x1="346" y1="202" x2="346" y2="212" stroke="#6C6384" stroke-width="1.1" />
+
+      <rect x="298" y="212" width="204" height="32" rx="5" fill="#FFFFFF" stroke="rgba(166, 114, 0, 0.45)" stroke-width="1" />
+      <text x="400" y="226" text-anchor="middle" fill="#1B1330" font-family="JetBrains Mono, monospace" font-size="9.5">
+        32 KB True-Dual-Port BRAM
+      </text>
+      <text x="400" y="238" text-anchor="middle" fill="#6C6384" font-family="JetBrains Mono, monospace" font-size="8">
+        Port A ↔ VPU · Port B ↔ AXI CDMA
+      </text>
+
+      <!-- CDMA buses down to DDR3L -->
+      <line x1="140" y1="244" x2="140" y2="292" stroke="#5B43B8" stroke-width="1.4" />
+      <line x1="400" y1="244" x2="400" y2="292" stroke="#5B43B8" stroke-width="1.4" />
+      <rect x="92" y="262" width="96" height="18" rx="4" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.14)" stroke-width="1" />
+      <text x="140" y="274" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">
+        32-bit AXI CDMA
+      </text>
+      <rect x="352" y="262" width="96" height="18" rx="4" fill="#FFFFFF" stroke="rgba(27, 19, 48, 0.14)" stroke-width="1" />
+      <text x="400" y="274" text-anchor="middle" fill="#4E4566" font-family="JetBrains Mono, monospace" font-size="8.5">
+        32-bit AXI CDMA
+      </text>
+
+      <!-- External DDR3L -->
+      <rect
+        x="68"
+        y="292"
+        width="404"
+        height="40"
+        rx="7"
+        fill="#FFFFFF"
+        stroke="rgba(27, 19, 48, 0.22)"
+        stroke-width="1.2"
+      />
+      <text
+        x="270"
+        y="311"
+        text-anchor="middle"
+        fill="#1B1330"
+        font-family="Space Grotesk, sans-serif"
+        font-size="12"
+        font-weight="500"
+      >
+        128 MB DDR3L Memory (MIG 7-Series)
+      </text>
+      <text
+        x="270"
+        y="325"
+        text-anchor="middle"
+        fill="#6C6384"
+        font-family="JetBrains Mono, monospace"
+        font-size="9"
+      >
+        MT41K64M16XX-125 · 0x8000_0000 – 0x87FF_FFFF
+      </text>
+    </svg>
+  </div>
+
+  <!-- Routed readout strip -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-[var(--border)] bg-[var(--surface)]">
+    <div class="px-4 py-3 border-r border-b sm:border-b-0 border-[var(--border)]">
+      <div class="font-mono text-sm font-medium text-[var(--accent)] tabular-nums">863.1</div>
+      <div class="text-xs text-[var(--text-muted)]">GEMM MF/s</div>
+    </div>
+    <div class="px-4 py-3 sm:border-r border-b sm:border-b-0 border-[var(--border)]">
+      <div class="font-mono text-sm font-medium text-[var(--text)] tabular-nums">54 / 120</div>
+      <div class="text-xs text-[var(--text-muted)]">DSP48 slices</div>
+    </div>
+    <div class="px-4 py-3 border-r border-[var(--border)]">
+      <div class="font-mono text-sm font-medium text-[var(--text)] tabular-nums">1.24 W</div>
+      <div class="text-xs text-[var(--text-muted)]">Routed power</div>
+    </div>
+    <div class="px-4 py-3">
+      <div class="font-mono text-sm font-medium text-[var(--positive)] tabular-nums">31 / 31</div>
+      <div class="text-xs text-[var(--text-muted)]">FP64 verified</div>
+    </div>
+  </div>
+</div>

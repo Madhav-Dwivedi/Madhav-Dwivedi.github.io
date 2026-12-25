@@ -1,0 +1,61 @@
+---
+import { PROFILE } from '../data/profile';
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
+---
+
+<footer class="mt-20 border-t border-[var(--border)] bg-[var(--surface)]">
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="space-y-2">
+        <div class="font-display text-base font-medium text-[var(--text)]">
+          {PROFILE.name}
+        </div>
+        <p class="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+          <MapPin size={16} strokeWidth={1.5} className="text-[var(--text-muted)] shrink-0" />
+          <span>{PROFILE.location} · Computer Engineering, UIUC</span>
+        </p>
+        <p class="text-xs text-[var(--text-muted)]">
+          <a
+            href={PROFILE.resumeMailto}
+            class="text-[var(--accent)] underline underline-offset-4 hover:opacity-80"
+          >
+            Email me for a formatted resume PDF
+          </a>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+        >
+          <Mail size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+          <span class="font-mono text-xs">{PROFILE.email}</span>
+        </a>
+        <a
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+        >
+          <Github size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+          <span>GitHub</span>
+        </a>
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+        >
+          <Linkedin size={16} strokeWidth={1.5} className="text-[var(--text-muted)]" />
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-[var(--border)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <span class="font-mono">madhavdwi.me</span>
+      <span>Built with Astro, TypeScript, Tailwind CSS, and React</span>
+    </div>
+  </div>
+</footer>

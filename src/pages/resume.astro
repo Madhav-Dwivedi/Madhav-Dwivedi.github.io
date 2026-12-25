@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveResume from '../components/InteractiveResume.tsx';
+---
+
+<BaseLayout
+  title="Interactive Resume — Madhav Dwivedi"
+  description="Track-filterable interactive web resume for Madhav Dwivedi — RTL & FPGA, Computer Architecture, and Embedded Systems."
+  currentPath="/resume"
+>
+  <section class="mx-auto max-w-5xl px-6 pt-12 pb-8 space-y-2 enter-subtle no-print">
+    <div class="font-mono text-xs text-[var(--text-muted)]">Curriculum vitae</div>
+    <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--text)]">
+      Interactive resume
+    </h1>
+    <p class="text-base text-[var(--text-secondary)] max-w-2xl">
+      Filter by role track to highlight matching experience, coursework, and skills. Email me directly if you would like a formatted PDF copy.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 pb-12">
+    <InteractiveResume client:load />
+  </section>
+</BaseLayout>
